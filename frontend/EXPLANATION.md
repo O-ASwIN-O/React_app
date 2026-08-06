@@ -58,7 +58,8 @@ graph TD
 #### [api.js](file:///f:/Learning/FullStack/React/frontend/src/services/api.js)
 - **Role**: Communication layer with The Movie Database (TMDB).
 - **Logic**:
-  - Defines the API key and base URL (`https://api.themoviedb.org/3`).
+  - Reads the TMDB API key dynamically from the Vite environment variable: `import.meta.env.VITE_TMDB_API_KEY`.
+  - The API key is stored in a local `.env` file that is kept secret and ignored by Git.
   - **`getPopularMovies()`**: Fetches and returns popular movies from the TMDB endpoint `/movie/popular`.
   - **`searchMovies(query)`**: Encodes search strings and queries `/search/movie` to fetch matching titles.
 
