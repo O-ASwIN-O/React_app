@@ -1,0 +1,101 @@
+.favorites {
+  width: 100%;
+  padding: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.favorites h2 {
+  margin-bottom: 0.5rem;
+  font-size: 2.2rem;
+  font-weight: 700;
+  font-family: var(--font-heading);
+  text-align: left;
+  background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glassmorphic Empty State Frame */
+.favorites-empty {
+  text-align: center;
+  padding: 5rem 2rem;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  box-shadow: var(--glass-glow);
+  max-width: 580px;
+  margin: 4rem auto;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  animation: pageEnter 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Glowing breathing heart icon */
+.favorites-empty::before {
+  content: "♥";
+  font-size: 4rem;
+  color: var(--accent-secondary);
+  display: block;
+  margin-bottom: 1.5rem;
+  text-shadow: var(--glow-pink);
+  animation: pulseHeart 1.5s infinite ease-in-out alternate;
+}
+
+@keyframes pulseHeart {
+  0% {
+    transform: scale(0.9);
+    filter: brightness(0.85);
+  }
+  100% {
+    transform: scale(1.1);
+    filter: brightness(1.2);
+  }
+}
+
+.favorites-empty h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.8rem;
+  font-family: var(--font-heading);
+  background: linear-gradient(135deg, #ffffff 0%, var(--text-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.favorites-empty p {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+/* Staggered card fade-in animation for favorites */
+.movies-grid > * {
+  animation: cardFadeIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+.movies-grid > *:nth-child(1) { animation-delay: 0.04s; }
+.movies-grid > *:nth-child(2) { animation-delay: 0.08s; }
+.movies-grid > *:nth-child(3) { animation-delay: 0.12s; }
+.movies-grid > *:nth-child(4) { animation-delay: 0.16s; }
+.movies-grid > *:nth-child(5) { animation-delay: 0.20s; }
+.movies-grid > *:nth-child(6) { animation-delay: 0.24s; }
+.movies-grid > *:nth-child(7) { animation-delay: 0.28s; }
+.movies-grid > *:nth-child(8) { animation-delay: 0.32s; }
+.movies-grid > *:nth-child(n+9) { animation-delay: 0.36s; }
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

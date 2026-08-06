@@ -1,0 +1,149 @@
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  animation: pageEnter 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  position: relative;
+  z-index: 1; /* Stacking context for children & pseudo-elements */
+}
+
+/* ==========================================
+   3D BACKGROUND ROTATING ORBS
+   ========================================== */
+
+/* 1. Left 3D Glass Orb */
+.main-content::before {
+  content: "";
+  position: fixed;
+  top: 20vh;
+  left: -120px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(0, 242, 254, 0.14) 0%, rgba(121, 40, 202, 0.04) 60%, transparent 80%);
+  border: 1px solid rgba(0, 242, 254, 0.12);
+  box-shadow: 
+    inset 0 0 35px rgba(0, 242, 254, 0.2),
+    inset -15px -15px 45px rgba(121, 40, 202, 0.08),
+    0 20px 50px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: -2; /* Behind text content but above grid */
+  pointer-events: none;
+  transform: perspective(800px) rotateX(15deg) rotateY(15deg);
+  animation: orbFloat1 25s infinite alternate ease-in-out;
+}
+
+@supports (animation-timeline: scroll()) {
+  .main-content::before {
+    animation: orbFloat1 25s infinite alternate ease-in-out, orbScroll1 auto linear;
+    animation-timeline: auto, scroll(root);
+  }
+}
+
+/* 2. Right 3D Glass Orb */
+.main-content::after {
+  content: "";
+  position: fixed;
+  bottom: 12vh;
+  right: -140px;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 8, 68, 0.11) 0%, rgba(121, 40, 202, 0.03) 60%, transparent 80%);
+  border: 1px solid rgba(255, 8, 68, 0.08);
+  box-shadow: 
+    inset 0 0 40px rgba(255, 8, 68, 0.15),
+    inset -20px -20px 50px rgba(121, 40, 202, 0.08),
+    0 25px 60px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: -2; /* Behind text content but above grid */
+  pointer-events: none;
+  transform: perspective(800px) rotateX(-15deg) rotateY(-15deg);
+  animation: orbFloat2 32s infinite alternate ease-in-out;
+}
+
+@supports (animation-timeline: scroll()) {
+  .main-content::after {
+    animation: orbFloat2 32s infinite alternate ease-in-out, orbScroll2 auto linear;
+    animation-timeline: auto, scroll(root);
+  }
+}
+
+/* ==========================================
+   3D ORB KEYFRAME ANIMATIONS
+   ========================================== */
+
+@keyframes orbFloat1 {
+  0% {
+    transform: perspective(800px) rotateX(15deg) rotateY(15deg) translateY(0) rotate(0deg);
+  }
+  100% {
+    transform: perspective(800px) rotateX(35deg) rotateY(-15deg) translateY(25px) rotate(360deg);
+  }
+}
+
+@keyframes orbScroll1 {
+  from {
+    transform: perspective(800px) rotateX(15deg) rotateY(15deg) translateY(0) rotate(0deg) translateY(0px);
+  }
+  to {
+    transform: perspective(800px) rotateX(65deg) rotateY(45deg) translateY(0) rotate(180deg) translateY(100px);
+  }
+}
+
+@keyframes orbFloat2 {
+  0% {
+    transform: perspective(800px) rotateX(-15deg) rotateY(-15deg) translateY(0) rotate(0deg);
+  }
+  100% {
+    transform: perspective(800px) rotateX(20deg) rotateY(25deg) translateY(-30px) rotate(-360deg);
+  }
+}
+
+@keyframes orbScroll2 {
+  from {
+    transform: perspective(800px) rotateX(-15deg) rotateY(-15deg) translateY(0) rotate(0deg) translateY(0px);
+  }
+  to {
+    transform: perspective(800px) rotateX(-55deg) rotateY(-50deg) translateY(0) rotate(-180deg) translateY(-120px);
+  }
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .main-content {
+    padding: 1.25rem 1rem;
+  }
+  
+  .main-content::before {
+    width: 160px;
+    height: 160px;
+    left: -70px;
+    top: 25vh;
+  }
+  
+  .main-content::after {
+    width: 180px;
+    height: 180px;
+    right: -80px;
+    bottom: 15vh;
+  }
+}

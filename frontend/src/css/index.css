@@ -1,0 +1,185 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --font-heading: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Outfit', system-ui, -apple-system, sans-serif;
+
+  /* Theme Colors */
+  --bg-dark: #030408;
+  --bg-dark-accent: #080911;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  /* Accent Colors */
+  --accent-primary: #00f2fe;     /* Neon Cyan */
+  --accent-secondary: #ff0844;   /* Neon Pink/Red */
+  --accent-purple: #7928ca;      /* Electric Purple */
+  
+  /* Glassmorphism Elements */
+  --glass-bg: rgba(8, 9, 17, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.07);
+  --glass-border-hover: rgba(255, 255, 255, 0.16);
+  --glass-glow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+
+  /* Shadows & Glows */
+  --shadow-3d: 0 20px 40px rgba(0, 0, 0, 0.6), 0 5px 15px rgba(0, 0, 0, 0.4);
+  --glow-accent: 0 0 20px rgba(0, 242, 254, 0.3);
+  --glow-pink: 0 0 20px rgba(255, 8, 68, 0.35);
+
+  /* Animations */
+  --transition-smooth: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: all 0.2s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Set dark canvas background on html to prevent negative z-index elements from hiding behind it */
+html {
+  background-color: var(--bg-dark);
+  overflow-x: hidden;
+  width: 100%;
+  min-height: 100vh;
+}
+
+body {
+  margin: 0;
+  width: 100%;
+  min-height: 100vh;
+  background-color: transparent; /* Must be transparent */
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Create root stacking context for background layers */
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================
+   3D BACKGROUND SCROLL COMPONENTS
+   ========================================== */
+
+/* 1. 3D Perspective Floor Grid (Stacked behind everything in #root) */
+#root::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image: 
+    linear-gradient(rgba(0, 242, 254, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 242, 254, 0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+  background-position: center;
+  transform: perspective(500px) rotateX(72deg) translateZ(-150px) translateY(-80px);
+  transform-origin: top;
+  z-index: -10; /* Far back layer */
+  pointer-events: none;
+  opacity: 0.75;
+  animation: scrollGridFallback 15s infinite linear;
+}
+
+/* Scroll-driven timeline modifier for Grid */
+@supports (animation-timeline: scroll()) {
+  #root::before {
+    animation: scrollGridScroll auto linear;
+    animation-timeline: scroll(root);
+  }
+}
+
+/* 2. Floating Ambient Glow Backdrop */
+#root::after {
+  content: "";
+  position: fixed;
+  top: -15vh;
+  left: -15vw;
+  width: 60vw;
+  height: 60vh;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(121, 40, 202, 0.12) 0%, transparent 70%);
+  filter: blur(120px);
+  z-index: -9;
+  pointer-events: none;
+}
+
+/* ==========================================
+   KEYFRAME ANIMATIONS FOR 3D GRID
+   ========================================== */
+
+/* Fallback grid scroll when scroll-driven timeline isn't supported */
+@keyframes scrollGridFallback {
+  0% {
+    background-position-y: 0px;
+  }
+  100% {
+    background-position-y: 600px;
+  }
+}
+
+/* Scroll-driven grid translate */
+@keyframes scrollGridScroll {
+  from {
+    background-position-y: 0px;
+    transform: perspective(500px) rotateX(72deg) translateZ(-150px) translateY(-80px) translateY(0px);
+  }
+  to {
+    background-position-y: 400px;
+    transform: perspective(500px) rotateX(72deg) translateZ(-150px) translateY(-80px) translateY(-60px);
+  }
+}
+
+/* ==========================================
+   COMMON LAYOUTS & RESET
+   ========================================== */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+a {
+  font-family: var(--font-body);
+  font-weight: 500;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+a:hover {
+  color: var(--accent-primary);
+  text-shadow: var(--glow-accent);
+}
+
+/* Premium Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  border: 2px solid var(--bg-dark);
+  transition: var(--transition-fast);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}

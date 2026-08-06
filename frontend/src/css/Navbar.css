@@ -1,0 +1,165 @@
+.nav-bar {
+  position: sticky;
+  top: 1.25rem;
+  z-index: 100;
+  width: 92%;
+  max-width: 1100px;
+  margin: 1.25rem auto;
+  border-radius: 50px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background-color: rgba(8, 9, 17, 0.7);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45), 
+              inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transition: var(--transition-smooth);
+}
+
+.nav-bar:hover {
+  border-color: var(--glass-border-hover);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), 
+              0 0 25px rgba(0, 242, 254, 0.15);
+}
+
+.navbar {
+  padding: 0.75rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ==========================================
+   STYLISH BRAND NAME AND 3D LOGO ICON
+   ========================================== */
+
+.navbar > a {
+  /* Bulletproof text hiding without changing DOM */
+  font-size: 0px !important;
+  color: transparent !important;
+  letter-spacing: -20px !important;
+  line-height: 0 !important;
+  user-select: none;
+  
+  display: flex;
+  align-items: center;
+  transition: var(--transition-smooth);
+  perspective: 400px; /* Setup perspective for 3D logo spin */
+  text-decoration: none;
+}
+
+/* 3D Rotating Diamond Icon */
+.navbar > a::before {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  margin-right: 0.6rem;
+  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-purple) 100%);
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); /* Clean diamond logo shape */
+  animation: logo3DSpin 5s infinite linear;
+  box-shadow: 0 0 15px rgba(0, 242, 254, 0.6);
+  
+  /* Reset parent hidden styles */
+  letter-spacing: normal !important;
+  line-height: normal !important;
+}
+
+/* Brand Name string "CineSphere 3D" */
+.navbar > a::after {
+  content: "CineSphere 3D";
+  font-size: 1.6rem !important;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-purple) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline-block;
+  transition: var(--transition-smooth);
+  
+  /* Reset parent hidden styles */
+  letter-spacing: -0.04em !important;
+  line-height: normal !important;
+}
+
+.navbar > a:hover {
+  transform: translateY(-1px);
+  filter: drop-shadow(0 0 15px rgba(0, 242, 254, 0.35));
+}
+
+.navbar > a:hover::after {
+  letter-spacing: -0.02em !important; /* Subtle layout expansion on hover */
+}
+
+/* 3D spin animation for the diamond logo */
+@keyframes logo3DSpin {
+  0% {
+    transform: rotateY(0deg) rotateX(10deg);
+  }
+  50% {
+    transform: rotateY(180deg) rotateX(-10deg);
+  }
+  100% {
+    transform: rotateY(360deg) rotateX(10deg);
+  }
+}
+
+/* ==========================================
+   NAVIGATION LINKS & RESPONSIVENESS
+   ========================================== */
+
+.navbar-links {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.nav-link {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.45rem 1.25rem;
+  border-radius: 20px;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+  transition: var(--transition-smooth);
+}
+
+.nav-link:hover {
+  color: var(--accent-primary);
+  background: rgba(0, 242, 254, 0.08);
+  border-color: rgba(0, 242, 254, 0.2);
+  box-shadow: 0 0 15px rgba(0, 242, 254, 0.12);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .nav-bar {
+    width: 94%;
+    margin: 0.75rem auto;
+    top: 0.75rem;
+  }
+  
+  .navbar {
+    padding: 0.6rem 1.25rem;
+  }
+
+  .navbar > a::before {
+    width: 16px;
+    height: 16px;
+    margin-right: 0.4rem;
+  }
+
+  .navbar > a::after {
+    font-size: 1.25rem !important;
+  }
+
+  .navbar-links {
+    gap: 0.35rem;
+  }
+
+  .nav-link {
+    font-size: 0.85rem;
+    padding: 0.35rem 0.75rem;
+  }
+}
