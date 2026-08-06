@@ -38,7 +38,6 @@
   box-sizing: border-box;
 }
 
-/* Set dark canvas background on html to prevent negative z-index elements from hiding behind it */
 html {
   background-color: var(--bg-dark);
   overflow-x: hidden;
@@ -50,7 +49,7 @@ body {
   margin: 0;
   width: 100%;
   min-height: 100vh;
-  background-color: transparent; /* Must be transparent */
+  background-color: transparent;
   color: var(--text-primary);
   font-family: var(--font-body);
   position: relative;
@@ -58,7 +57,10 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Create root stacking context for background layers */
+/* ==========================================
+   FLUID CINEMA VIDEO BACKGROUND
+   ========================================== */
+
 #root {
   width: 100%;
   min-height: 100vh;
@@ -68,11 +70,7 @@ body {
   z-index: 1;
 }
 
-/* ==========================================
-   3D BACKGROUND SCROLL COMPONENTS
-   ========================================== */
-
-/* 1. 3D Perspective Floor Grid (Stacked behind everything in #root) */
+/* 1. Deep Space Base Layer */
 #root::before {
   content: "";
   position: fixed;
@@ -80,65 +78,39 @@ body {
   left: 0;
   width: 100vw;
   height: 100vh;
-  background-image: 
-    linear-gradient(rgba(0, 242, 254, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 242, 254, 0.05) 1px, transparent 1px);
-  background-size: 60px 60px;
-  background-position: center;
-  transform: perspective(500px) rotateX(72deg) translateZ(-150px) translateY(-80px);
-  transform-origin: top;
-  z-index: -10; /* Far back layer */
+  z-index: -10;
   pointer-events: none;
-  opacity: 0.75;
-  animation: scrollGridFallback 15s infinite linear;
+  background-color: #020306;
 }
 
-/* Scroll-driven timeline modifier for Grid */
-@supports (animation-timeline: scroll()) {
-  #root::before {
-    animation: scrollGridScroll auto linear;
-    animation-timeline: scroll(root);
-  }
-}
-
-/* 2. Floating Ambient Glow Backdrop */
+/* 2. Fluid Morphing Gradient Video Layer (spins, scales, and morphs color fields) */
 #root::after {
   content: "";
   position: fixed;
-  top: -15vh;
-  left: -15vw;
-  width: 60vw;
-  height: 60vh;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(121, 40, 202, 0.12) 0%, transparent 70%);
-  filter: blur(120px);
+  width: 160vmax;
+  height: 160vmax;
+  top: -30vmax;
+  left: -30vmax;
+  background-image: 
+    radial-gradient(circle at 20% 30%, rgba(0, 242, 254, 0.14) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(121, 40, 202, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 50% 15%, rgba(255, 8, 68, 0.1) 0%, transparent 35%),
+    radial-gradient(circle at 35% 80%, rgba(0, 242, 254, 0.08) 0%, transparent 40%);
+  filter: blur(80px);
   z-index: -9;
   pointer-events: none;
+  animation: fluidVideoAnimation 22s infinite alternate ease-in-out;
 }
 
-/* ==========================================
-   KEYFRAME ANIMATIONS FOR 3D GRID
-   ========================================== */
-
-/* Fallback grid scroll when scroll-driven timeline isn't supported */
-@keyframes scrollGridFallback {
+@keyframes fluidVideoAnimation {
   0% {
-    background-position-y: 0px;
+    transform: rotate(0deg) scale(1) translate(0px, 0px);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.08) translate(80px, -50px);
   }
   100% {
-    background-position-y: 600px;
-  }
-}
-
-/* Scroll-driven grid translate */
-@keyframes scrollGridScroll {
-  from {
-    background-position-y: 0px;
-    transform: perspective(500px) rotateX(72deg) translateZ(-150px) translateY(-80px) translateY(0px);
-  }
-  to {
-    background-position-y: 400px;
-    transform: perspective(500px) rotateX(72deg) translateZ(-150px) translateY(-80px) translateY(-60px);
+    transform: rotate(360deg) scale(1) translate(0px, 0px);
   }
 }
 
